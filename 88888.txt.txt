@@ -1,0 +1,14 @@
+@Test
+void updateUserTest() throws Exception {
+
+    String json = """
+        {
+            "name":"Vali"
+        }
+        """;
+
+    mockMvc.perform(put("/users/1")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isOk());
+}

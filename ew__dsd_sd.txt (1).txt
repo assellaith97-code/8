@@ -1,0 +1,10 @@
+@Test
+void userNotFoundTest() {
+
+    when(userRepository.findById(5L))
+            .thenReturn(Optional.empty());
+
+    assertThrows(RuntimeException.class, () -> {
+        userService.getById(5L);
+    });
+}

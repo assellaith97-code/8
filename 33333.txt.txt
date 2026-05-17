@@ -1,0 +1,50 @@
+package com.example.restaurant.service;
+
+import com.example.restaurant.entity.User;
+import com.example.restaurant.repository.UserRepository;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+public class UserServiceTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @InjectMocks
+    private UserService userService;
+
+    public UserServiceTest() {
+        MockitoAnnotations.openMocks(this);
+    }
+
+    @Test
+    void getUserByIdTest() {
+
+        User user = new User();
+        user.setId(1L);
+        user.setName("Ali");
+
+        when(userRepository.findById(1L))
+                .thenReturn(Optional.of(user));
+
+        User result = userService.getById(1L);
+
+        assertEquals("Ali", result.getName());
+    }
+
+    @Test
+    void deleteUserTest() {
+
+        userService.delete(1L);
+
+        verify(userRepository, times(1))
+                .deleteById(1L);
+    }
+}

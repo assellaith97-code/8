@@ -1,0 +1,14 @@
+@Test
+void createUserTest() throws Exception {
+
+    String json = """
+        {
+            "name":"Ali"
+        }
+        """;
+
+    mockMvc.perform(post("/users")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isOk());
+}
